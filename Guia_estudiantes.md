@@ -173,7 +173,7 @@ Antes de integrar tu aporte al documento oficial, revisaré tres aspectos: el **
      * Abre el archivo `.tex` donde hiciste tu aporte (y `Formulario_Tercer_Parcial_Calculo_I.tex` si también necesitas ajustar el preámbulo o un `\input{...}`) y haz clic en el ícono del lápiz (**Edit this file**).
      * Aplica todas las correcciones indicadas en la revisión.
   3. **Guarda en tu rama `main`:**
-     * Haz clic en **Commit changes...**, escribe un mensaje breve (por ejemplo: `fix: corregir hipótesis del teorema y formato de fracciones`), deja marcada la opción **Commit directly to the `main` branch** y confirma.
+     * Haz clic en **Commit changes...**, escribe un mensaje breve (por ejemplo: `fix: corregí hipótesis del teorema y formato de fracciones`), deja marcada la opción **Commit directly to the `main` branch** y confirma.
   4. **Verifica la actualización automática y avisa en el hilo:**
      * Regresa a tu Pull Request abierto en el repositorio oficial; verás que tu nuevo cambio se agregó automáticamente a la conversación y que GitHub Actions volverá a compilar el PDF (~40 segundos) hasta mostrar la palomita verde (**`✅`**).
      * *(Recomendado)* Escribe un comentario breve al final de tu Pull Request (por ejemplo: *"Listo profesor, ya realicé las correcciones"*), para que reciba la notificación y vuelva a revisarlo.
@@ -182,9 +182,40 @@ Antes de integrar tu aporte al documento oficial, revisaré tres aspectos: el **
 
 ## 5. Solución rápida a problemas frecuentes
 
-* **Olvidé sincronizar antes de editar y mi Pull Request marca *"This branch has conflicts that must be resolved"*:**
-  Esto ocurre cuando otro compañero editó las mismas líneas que tú y su aporte se aprobó primero. Ve a la portada de tu fork (`<> Code`), presiona **Sync fork ▾ → Update branch** (o resuelve las marcas `<<<<<<<` / `>>>>>>>` en el editor) para integrar ambos aportes sin borrar el trabajo de tu compañero.
-* **Creé una rama `patch-1` por error y no aparece `PabloJHH:main` al abrir el Pull Request:**
-  En la pantalla *Comparing changes*, haz clic en el enlace azul **compare across forks** (arriba), selecciona `PabloJHH/Formulario_Tercer_Examen_Parcial_Calculo_I` (`base: main`) como destino y tu rama `usuario-patch-1` como origen, y presiona **Create pull request**.
-* **Quiero hacer una segunda contribución más adelante:**
-  Repite obligatoriamente el **Paso 3** (**Sync fork ▾ → Update branch**) antes de abrir cualquier archivo `.tex` para descargar todo lo aprobado previamente al grupo.
+* **1. Mi Pull Request marca *"This branch has conflicts that must be resolved"* (Conflicto de edición):**
+  Esto ocurre cuando olvidaste sincronizar tu *fork* antes de editar y otro compañero modificó las mismas líneas del archivo que tú, aprobándose su aporte primero. Para resolverlo sin borrar el trabajo de nadie:
+  1. Dentro de tu Pull Request en el repositorio oficial, haz clic en el botón **Resolve conflicts** (si está activo) o sincroniza desde la portada de tu *fork* con **Sync fork ▾ → Update branch**.
+  2. En el editor de conflictos verás bloques delimitados por las marcas `<<<<<<< main`, `=======` y `>>>>>>> main` (un lado muestra tu texto y el otro el de tu compañero).
+  3. **Conserva ambos aportes** (acomodándolos en el orden cronológico de las clases) y **borra por completo las tres líneas de símbolos** (`<<<<<<<`, `=======` y `>>>>>>>`), ya que dejarlas provocará un error fatal en LaTeX.
+  4. Haz clic en **Mark as resolved** (arriba a la derecha) y luego en **Commit merge**.
+
+* **2. Creé una rama `patch-1` por error y no aparece `PabloJHH:main` al abrir el Pull Request:**
+  Pasa cuando al guardar un cambio eliges *Create a new branch* en lugar de *Commit directly to the `main` branch*. No pierdes tu trabajo; redirígelo así:
+  1. En la pantalla *Comparing changes*, haz clic en el enlace azul **compare across forks** (en el texto descriptivo superior).
+  2. Configura los cuatro menús exactamente así:
+     * **base repository:** `PabloJHH/Formulario_Tercer_Examen_Parcial_Calculo_I` y **base:** `main`
+     * **head repository:** `TuUsuario/Formulario_Tercer_Examen_Parcial_Calculo_I` y **compare:** `usuario-patch-1` (o la rama `patch` donde guardaste).
+  3. Presiona **Create pull request**. *(Cuando ese aporte sea aprobado, recuerda volver a la rama `main` de tu fork y presionar **Sync fork ▾ → Update branch** para que tus futuras entregas partan desde `main`).*
+
+* **3. No me aparece el botón `Contribute ▾ → Open pull request` (o dice *"There isn't anything to compare"*):**
+  Revisa estas tres causas habituales:
+  * **Estás viendo el repositorio del profesor y no tu fork:** Verifica que la barra de direcciones diga `github.com/TuUsuario/...` y no `github.com/PabloJHH/...`.
+  * **Aún no has guardado tus cambios:** Si editaste el archivo pero no presionaste el botón verde **Commit changes...**, tu rama `main` sigue igual que la del profesor.
+  * **Guardaste en una rama `patch-1`:** Si tu cambio quedó en otra rama distinta de `main`, sigue las instrucciones del punto 2 anterior.
+
+* **4. Creé una subcarpeta duplicada por error (ej. `Temas/Temas/Archivo.tex`) o puse espacios/acentos al nombre:**
+  Cuando ya estás dentro de la carpeta `Temas/` y creas un archivo nuevo, escribir `Temas/Derivadas.tex` en la casilla del nombre genera una carpeta repetida (`Temas/Temas/Derivadas.tex`) que rompe la ruta `\input{Temas/Derivadas}`. Para corregirlo:
+  1. Abre ese archivo en **tu fork** y haz clic en el ícono del lápiz (**Edit this file**).
+  2. Haz clic en la casilla del nombre (justo encima de la línea 1 del código), presiona la tecla `Retroceso` (`Backspace`) para eliminar la carpeta sobrante y asegúrate de que el nombre no tenga espacios ni acentos (usa guiones bajos `_`).
+  3. Guarda en `main` y verifica que en `Formulario_Tercer_Parcial_Calculo_I.tex` la línea `\input{Temas/Nombre_Exacto}` coincida letra por letra (incluyendo mayúsculas y minúsculas).
+
+* **5. No puedo descargar el PDF de vista previa (`Artifacts` aparece vacío o el enlace no responde):**
+  * **No has iniciado sesión:** GitHub desactiva la descarga de *Artifacts* si navegas sin cuenta abierta. Inicia sesión en GitHub y recarga la pestaña **Checks → Summary**.
+  * **La compilación falló (`❌`) o sigue pendiente (`🟡` / *Awaiting approval*):** El archivo `.zip` solo se genera cuando `build_latex` termina con palomita verde (`✅`). Si es tu primer envío, espera a que apruebe la ejecución inicial; si tiene cruz roja, corrige primero el error de LaTeX.
+
+* **6. Cerré mi Pull Request por accidente (`Closed`) o abrí dos solicitudes para la misma clase:**
+  * **Si lo cerraste por error:** Entra a **Pull requests → Closed** en el repositorio oficial, abre tu solicitud y haz clic en el botón **Reopen pull request** al final de la página para reactivarlo sin perder tus comentarios.
+  * **Si abriste un Pull Request duplicado:** Entra al que esté vacío o repetido y presiona **Close pull request** dejando una nota breve con el número del Pull Request correcto (`#...`).
+
+* **7. Quiero hacer una segunda contribución más adelante:**
+  Repite obligatoriamente el **Paso 3** (**Sync fork ▾ → Update branch**) en la portada de tu *fork* antes de abrir cualquier archivo `.tex`, para descargar todas las clases aprobadas previamente al grupo y evitar conflictos.
