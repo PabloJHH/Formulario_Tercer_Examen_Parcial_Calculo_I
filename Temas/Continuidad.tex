@@ -30,6 +30,25 @@ Sea $A \subseteq \mathbb{R}$ un subconjunto no vacío, $f: A \to \mathbb{R}$ una
 
 \end{teo}
 
+\end{teo}
+
+\begin{teo}
+    Si  $g:\hat{B}_{r1}(a)\to \mathbb{R}$ es una función \textit{t.q.},  $\lim_{x \to a} g(x)=L$ y $f:{B}_{r2}(L) \to \mathbb{R}$ es continua en $L$, entonces:
+\[
+    \lim_{x \to a} (f \circ g)(x) = f(\lim_{x \to a} g(x)) = f(L)
+\]
+\end{teo}
+
+\begin{coro}
+    Sea $a\in \mathbb{R}$. Si $g$ es continua en $a$ y $f$ es continua en $g(a)$, entonces $f\circ g$ es continua en $a$ \textit{i.e.} ``la composición de funciones continuas es continua''
+\end{coro}
+
+\begin{teo}
+    Sea $f$ una función definida en una vecindad de $a$. $f$ es continua en $a$ si y sólo si $\lim_{h \to 0} f(a+h) = f(a)$
+\end{teo}
+
+
+
 \begin{nota}[Símbolos y convenciones]
   Presenta aquí la notación que utilizarás. Por ejemplo,
   \(\N\), \(\Z\), \(\R\) y \(\C\) están disponibles como comandos.
