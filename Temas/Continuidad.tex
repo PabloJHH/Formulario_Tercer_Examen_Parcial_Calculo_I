@@ -50,5 +50,25 @@ Sea $A \subseteq \mathbb{R}$ un subconjunto no vacío, $f: A \to \mathbb{R}$ es 
     Sea $f$ una función definida en una vecindad de $a$. Entonces $f$ es continua en $a$ si y sólo si $\displaystyle\lim_{h \to 0} f(a+h) = f(a)$
 \end{teo}
 
+\begin{defn}[Continuidad lateral]
+\begin{enumerate}
+    \item Sea $f$ una función definida en un intervalo de la forma $[a,b)$. Se dice que \underline{$f$ es continua por la derecha en $a$} si
+    \[
+        \lim_{x \to a^+} f(x) = f(a).
+    \]
+    \item Sea $f$ una función definida en un intervalo de la forma $(a,b]$. Se dice que \underline{$f$ es continua por la izquierda en $b$} si
+    \[
+        \lim_{x \to b^-} f(x) = f(b).
+    \]
+\end{enumerate}
+\end{defn}
 
+\begin{defn}[Continuidad en un intervalo cerrado]
+Una función $f:[a,b] \to \mathbb{R}$ es continua en $[a,b]$ si
+\begin{enumerate}
+    \item $\displaystyle \lim_{x \to x_0} f(x) = f(x_0)$ para todo $x_0 \in (a,b)$,
+    \item $\displaystyle \lim_{x \to a^+} f(x) = f(a)$,
+    \item $\displaystyle \lim_{x \to b^-} f(x) = f(b)$.
+\end{enumerate}
+\end{defn}
    
