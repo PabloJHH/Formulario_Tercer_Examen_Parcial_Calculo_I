@@ -72,3 +72,44 @@ Una función $f:[a,b] \to \mathbb{R}$ es continua en $[a,b]$ si
 \end{enumerate}
 \end{defi}
    
+\begin{defi}
+\[
+\lim_{x \to a} f(x) = L \iff \forall \varepsilon > 0, \, \exists \delta > 0 \text{ t.q. } 0 < |x - a| < \delta \implies |f(x) - L| < \varepsilon
+\]
+\end{defi}
+
+\begin{defi}
+    \[
+\lfloor x \rfloor = \max \{ n \in \mathbb{Z} \mid n \le x \}
+\]
+
+\[
+\lfloor x \rfloor = n \iff n \le x < n + 1, \quad n \in \mathbb{Z}
+\]
+\end{defi}
+
+\begin{defi}
+    \textbf{Definición (Límite lateral por la izquierda).} Sean $a, b, L \in \mathbb{R}$ con $a < b$, y sea $f: (a, b) \to \mathbb{R}$ una función. Decimos que el \textbf{límite de $f(x)$ cuando $x$ tiende a $b$ por la izquierda es $L$}, y lo denotamos por
+\[
+\lim_{x \to b^-} f(x) = L \quad \text{(o bien, } f(b^-) = L\text{)},
+\]
+si y solo si para todo $\varepsilon > 0$ existe un $\delta > 0$ tal que si $x \in (a, b)$ y $b - \delta < x < b$, entonces $|f(x) - L| < \varepsilon$.
+
+\end{defi}
+
+\begin{defi}
+    \textbf{Definición (Límite lateral por la derecha).} Sean $a, b, L \in \mathbb{R}$ con $a < b$, y sea $f: (a, b) \to \mathbb{R}$ una función. Decimos que el \textbf{límite de $f(x)$ cuando $x$ tiende a $a$ por la derecha es $L$}, y lo denotamos por
+\[
+\lim_{x \to a^+} f(x) = L \quad \text{(o bien, } f(a^+) = L\text{)},
+\]
+si y solo si para todo $\varepsilon > 0$ existe un $\delta > 0$ tal que si $x \in (a, b)$ y $a < x < a + \delta$, entonces $|f(x) - L| < \varepsilon$.
+
+\end{defi}
+
+\begin{teo}
+    \textbf{Teorema (Existencia del límite mediante límites laterales).} Sean $a, L \in \mathbb{R}$, $r > 0$, y sea $f$ una función definida en $B_r(a) \setminus \{a\}$ (o en $B_r(a)$). Entonces,
+\[
+\lim_{x \to a} f(x) = L \iff \lim_{x \to a^-} f(x) = L \quad \text{y} \quad \lim_{x \to a^+} f(x) = L.
+\]
+
+\end{teo}
